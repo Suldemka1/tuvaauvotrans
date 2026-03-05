@@ -1,0 +1,151 @@
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  padding-top: 0;
+}
+
+.intro {
+  margin: -32px auto 56px;
+  padding: 32px 36px;
+  margin: 32px 0;
+  background: linear-gradient(120deg, #ffffff 0%, #f6f9ff 100%);
+  border: 1px solid rgba(17, 46, 78, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 12px 45px rgba(7, 20, 35, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intro-kicker {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f4b7a;
+  font-weight: 700;
+}
+
+.intro-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 44px);
+  color: #0f1d32;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.intro-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #2a3a50;
+  max-width: 900px;
+}
+
+.news-section {
+  margin-bottom: 64px;
+}
+
+.services-section {
+  margin-bottom: 64px;
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.recommendations-section {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  margin-bottom: 64px;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.main-content__left {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content__right {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 40px;
+  }
+
+  .intro {
+    margin: -24px auto 48px;
+    padding: 28px 30px;
+  }
+
+  .main-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .recommendations-section {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .intro {
+    margin: -16px auto 40px;
+    padding: 24px;
+    gap: 10px;
+  }
+
+  .intro-title {
+    font-size: 26px;
+  }
+
+  .intro-text {
+    font-size: 15px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .news-section {
+    margin-bottom: 48px;
+  }
+
+  .services-section {
+    margin-bottom: 48px;
+  }
+
+  .recommendations-section {
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .main-content {
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+}

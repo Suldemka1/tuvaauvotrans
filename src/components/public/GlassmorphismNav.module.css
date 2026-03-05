@@ -1,0 +1,190 @@
+.nav {
+  backdrop-filter: blur(14px) saturate(1.2);
+  background: var(--nav-bg, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--nav-border, rgba(255, 255, 255, 0.28));
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.navLight {
+  --nav-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.74));
+  --nav-border: rgba(0, 0, 0, 0.06);
+  --nav-item-bg: rgba(255, 255, 255, 0.92);
+  --nav-item-border: rgba(0, 0, 0, 0.06);
+  --nav-item-hover-bg: #ffffff;
+  --nav-item-hover-shadow: 0 10px 26px rgba(31, 41, 55, 0.14);
+  --nav-fg: #0c141f;
+  --nav-icon: #0c141f;
+  --nav-active-bg: rgba(12, 20, 31, 0.1);
+  --nav-active-border: rgba(12, 20, 31, 0.16);
+  --nav-active-color: #0c141f;
+}
+
+.navDark {
+  --nav-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
+  --nav-border: rgba(255, 255, 255, 0.28);
+  --nav-item-bg: rgba(255, 255, 255, 0.12);
+  --nav-item-border: rgba(255, 255, 255, 0.2);
+  --nav-item-hover-bg: rgba(255, 255, 255, 0.18);
+  --nav-item-hover-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  --nav-fg: #ffffff;
+  --nav-icon: #ffffff;
+  --nav-active-bg: rgba(255, 255, 255, 0.26);
+  --nav-active-border: rgba(255, 255, 255, 0.4);
+  --nav-active-color: #0c141f;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav__container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.nav__item {
+  /* display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background: var(--nav-item-bg);
+  border: 1px solid var(--nav-item-border);
+  white-space: nowrap; */
+
+  color: var(--nav-fg);
+}
+
+.nav__item:hover {
+  /* background: var(--nav-item-hover-bg); */
+  /* border-color: var(--nav-active-border); */
+  font-weight: bold;;
+  transform: translateY(-2px);
+  /* box-shadow: var(--nav-item-hover-shadow); */
+  color: var(--ty-gold);
+}
+
+.nav__item--active {
+  /* background: var(--nav-active-bg);
+  border-color: var(--nav-active-border); */
+  color: var(--ty-gold);
+  font-weight: 600;
+}
+
+.nav__item--parent {
+  cursor: pointer;
+  border: 1px solid var(--nav-item-border);
+  background: var(--nav-item-bg);
+}
+
+.nav__caret {
+  font-size: 12px;
+  color: var(--nav-icon);
+  display: flex;
+}
+
+.nav__label {
+  white-space: nowrap;
+}
+
+.nav__dropdown {
+  position: relative;
+}
+
+.nav__dropdown-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  min-width: 180px;
+  background: var(--nav-item-bg);
+  border: 1px solid var(--nav-item-border);
+  border-radius: 12px;
+  box-shadow: var(--nav-item-hover-shadow);
+  z-index: 10;
+}
+
+.nav__dropdown-list--open {
+  display: flex;
+}
+
+.nav__dropdown:hover .nav__dropdown-list,
+.nav__dropdown:focus-within .nav__dropdown-list {
+  display: flex;
+}
+
+.nav__dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--nav-fg);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav__dropdown-item:hover {
+  background: var(--nav-item-hover-bg);
+  border: 1px solid var(--nav-active-border);
+}
+
+.nav__dropdown-item--active {
+  background: var(--nav-active-bg);
+  border: 1px solid var(--nav-active-border);
+  color: var(--ty-gold);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .nav__container {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .nav__item {
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
+  .nav__label {
+    display: block;
+  }
+
+  .nav__icon {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .nav__item {
+    padding: 6px 10px;
+  }
+}

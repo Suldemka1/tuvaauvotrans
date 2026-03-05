@@ -1,0 +1,165 @@
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px 60px 48px;
+  position: relative;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--page-surface-muted);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+}
+
+.description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--page-surface-muted);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonText {
+  color: var(--text-secondary);
+  font-size: 14px;
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--page-surface);
+  padding: 14px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.imageSkeleton,
+.textSkeletonShort,
+.textSkeletonLong,
+.tag {
+  background: linear-gradient(90deg, var(--page-surface-muted), #e5e7eb, var(--page-surface-muted));
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+.imageSkeleton {
+  width: 100%;
+  height: 160px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+}
+
+.textSkeletonShort {
+  width: 65%;
+  height: 18px;
+  margin-bottom: 10px;
+}
+
+.textSkeletonLong {
+  width: 85%;
+  height: 16px;
+  margin-bottom: 16px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+}
+
+.tag {
+  width: 72px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 24px 40px 32px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 16px 24px;
+  }
+
+  .titleRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+}

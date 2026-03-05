@@ -1,0 +1,232 @@
+@import '../shared/styles/utilities.css';
+
+:root {
+    --page-background: #ffffff;
+    --page-surface: #ffffff;
+    --page-surface-muted: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-on-accent: #f8fafc;
+    --text-on-accent-secondary: rgba(248, 250, 252, 0.85);
+    --border-color: rgba(15, 23, 42, 0.12);
+    --primary-color: #6366f1;
+    --primary-strong-color: #4f46e5;
+    --glass-surface: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --shadow-elevated: 0 18px 34px rgba(15, 23, 42, 0.12);
+    --input-bg: rgba(15, 23, 42, 0.03);
+    --input-border: rgba(15, 23, 42, 0.12);
+    --muted-surface: rgba(15, 23, 42, 0.04);
+    --page-gradient: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+    --ty-gold: #baa465;
+}
+
+:root[data-theme='dark'] {
+    --page-background: #0F172A;
+    --page-surface: rgba(255, 255, 255, 0.06);
+    --page-surface-muted: rgba(255, 255, 255, 0.08);
+    --text-primary: #E2E8F0;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-on-accent: #F8FAFC;
+    --text-on-accent-secondary: rgba(248, 250, 252, 0.9);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #8B5CF6;
+    --primary-strong-color: #7C3AED;
+    --glass-surface: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --shadow-elevated: 0 14px 32px rgba(0, 0, 0, 0.48);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --input-border: rgba(255, 255, 255, 0.24);
+    --muted-surface: rgba(255, 255, 255, 0.06);
+    --page-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    background: var(--page-background);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, sans-serif;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: var(--page-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--primary-color);
+}
+
+.app-body {
+    background: var(--page-background);
+    color: var(--text-primary);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2000;
+    background: var(--page-surface-muted) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    color: var(--text-primary) !important;
+}
+
+.glass-card,
+.ant-card.glass-card {
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-elevated) !important;
+    background: var(--glass-surface) !important;
+    backdrop-filter: blur(12px);
+}
+
+.glass-card .ant-card-body,
+.ant-card.glass-card .ant-card-body {
+    color: var(--text-primary) !important;
+    background: transparent !important;
+    border-radius: 16px;
+}
+
+.glass-card .ant-card-head,
+.ant-card.glass-card .ant-card-head {
+    border: none;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+
+.glass-card .ant-card-head-title,
+.ant-card.glass-card .ant-card-head-title {
+    color: var(--text-primary) !important;
+}
+
+.ant-card.glass-card .ant-statistic,
+.glass-card .ant-statistic {
+    color: var(--text-primary) !important;
+}
+
+.ant-card.glass-card .ant-statistic-title,
+.glass-card .ant-statistic-title {
+    color: var(--text-secondary) !important;
+}
+
+body .ant-input,
+body .ant-input-affix-wrapper,
+body .ant-input-number,
+body .ant-picker,
+body .ant-picker-range,
+body .ant-select-selector,
+body .ant-input-number-affix-wrapper {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+}
+
+body .ant-input::placeholder,
+body .ant-input-affix-wrapper input::placeholder,
+body .ant-input-number input::placeholder,
+body .ant-picker-input > input::placeholder,
+body .ant-select-selection-placeholder {
+    color: var(--text-secondary) !important;
+}
+
+body .ant-picker-suffix,
+body .ant-picker-clear,
+body .ant-select-selection-item,
+body .ant-select-selection-search-input,
+body .ant-input-number-handler {
+    color: var(--text-primary) !important;
+}
+
+body .ant-picker-dropdown,
+body .ant-select-dropdown {
+    background: var(--page-background) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(16px);
+}
+
+body .ant-picker-dropdown * {
+    color: var(--text-primary) !important;
+}
+
+body .ant-select-item {
+    color: var(--text-primary) !important;
+}
+
+body .ant-select-item-option-selected {
+    background: var(--muted-surface) !important;
+}
+
+body .ant-pagination,
+body .ant-pagination-item a,
+body .ant-pagination-total-text {
+    color: var(--text-primary) !important;
+}
+
+body .ant-pagination-item,
+body .ant-pagination-prev .ant-pagination-item-link,
+body .ant-pagination-next .ant-pagination-item-link {
+    background: var(--page-surface-muted) !important;
+    border-color: var(--border-color) !important;
+}
+
+body .ant-pagination-item-active {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+body .ant-pagination-item-active a {
+    color: #ffffff !important;
+}
+
+body .ant-statistic-title,
+body .ant-statistic-content,
+body .ant-typography,
+body .ant-typography-secondary {
+    color: var(--text-primary) !important;
+}
+
+.ant-btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.ant-btn-primary:hover {
+    background: var(--primary-strong-color);
+    border-color: var(--primary-strong-color);
+}
+
+.background_center {
+    position: absolute;
+    width: 100%;
+    /*height: 100vh;*/
+    /*min-height: 100vh;*/
+    top: 0;
+    /*left: 0;*/
+    /*right: -30px;*/
+    /*left: auto;*/
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.1;
+    background-image: url('/center_of_asia.png');
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: auto 100vh, cover;
+
+    /*rotate: -180deg;*/
+}

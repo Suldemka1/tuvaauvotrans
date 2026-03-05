@@ -1,0 +1,21 @@
+.container {
+  padding: 16px;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.statTitle {
+  color: rgba(255, 255, 255, 0.7);
+}

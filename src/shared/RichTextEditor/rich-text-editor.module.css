@@ -1,0 +1,13 @@
+.label {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.error {
+  margin-top: 4px;
+  color: #dc2626;
+  font-size: 12px;
+}

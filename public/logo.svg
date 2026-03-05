@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="Туваавтотранс">
+  <defs>
+    <linearGradient id="tt-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1D32" />
+      <stop offset="100%" stop-color="#1F4B7A" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="160" rx="28" fill="#F6F9FF" />
+  <g transform="translate(40 36)">
+    <rect x="0" y="6" width="140" height="76" rx="18" fill="url(#tt-gradient)" />
+    <rect x="18" y="22" width="72" height="26" rx="6" fill="#F6F9FF" />
+    <rect x="96" y="22" width="28" height="26" rx="6" fill="#F6F9FF" />
+    <rect x="18" y="54" width="106" height="10" rx="5" fill="#F6F9FF" opacity="0.9" />
+    <circle cx="36" cy="90" r="12" fill="#0F1D32" />
+    <circle cx="110" cy="90" r="12" fill="#0F1D32" />
+    <circle cx="36" cy="90" r="5" fill="#F6F9FF" />
+    <circle cx="110" cy="90" r="5" fill="#F6F9FF" />
+  </g>
+  <g transform="translate(210 46)">
+    <text x="0" y="40" font-family="'TT Travels Next', 'Arial', sans-serif" font-size="40" font-weight="800" fill="#0F1D32">
+      Туваавтотранс
+    </text>
+    <text x="0" y="74" font-family="'TT Travels Next', 'Arial', sans-serif" font-size="16" font-weight="600" fill="#1F4B7A">
+      Пассажирские перевозки
+    </text>
+  </g>
+</svg>

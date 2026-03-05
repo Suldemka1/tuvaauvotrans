@@ -1,0 +1,17 @@
+stages:
+  - deploy
+deploy_player:
+  stage: deploy
+  before_script:
+    - sudo docker rm -f mindor || true
+    - sudo docker rmi mindor_image || true
+  script:
+    - cp -r ./* /opt/mindor/
+    - sudo docker build -t mindor_image -f /opt/mindor/Dockerfile /opt/mindor/
+  after_script:
+    - sudo docker run -d --name=mindor -p 4000:4000 mindor_image 
+  only:
+     refs:
+       - main
+  tags:
+    - docker-ext

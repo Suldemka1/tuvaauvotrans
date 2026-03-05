@@ -19,13 +19,59 @@ export type TimetableItem = {
   };
 };
 
-export const mockTimetable: TimetableItem[] = [
+const TUVA_UTC_OFFSET_HOURS = 7;
+const MS_IN_DAY = 24 * 60 * 60 * 1000;
+const TOTAL_DAYS_AHEAD = 30;
+
+type TimetableTemplate = Omit<TimetableItem, 'id' | 'departure'> & {
+  departureTime: string;
+};
+
+const pad = (value: number) => String(value).padStart(2, '0');
+
+const getTuvaTodayUtc = () => {
+  const now = new Date();
+  const shift = TUVA_UTC_OFFSET_HOURS * 60 * 60 * 1000;
+  const tuvaNow = new Date(now.getTime() + shift);
+  return new Date(
+    Date.UTC(tuvaNow.getUTCFullYear(), tuvaNow.getUTCMonth(), tuvaNow.getUTCDate())
+  );
+};
+
+const buildDeparture = (baseDateUtc: Date, dayOffset: number, departureTime: string) => {
+  const departureDateUtc = new Date(baseDateUtc.getTime() + dayOffset * MS_IN_DAY);
+  const [hours, minutes] = departureTime.split(':').map(Number);
+  return `${departureDateUtc.getUTCFullYear()}-${pad(departureDateUtc.getUTCMonth() + 1)}-${pad(
+    departureDateUtc.getUTCDate()
+  )}T${pad(hours)}:${pad(minutes)}:00+07:00`;
+};
+
+const hashString = (value: string) => {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash << 5) - hash + value.charCodeAt(index);
+    hash |= 0;
+  }
+  return hash;
+};
+
+const createRandom = (seed: number) => {
+  let current = seed >>> 0;
+  return () => {
+    current = (current * 1664525 + 1013904223) >>> 0;
+    return current / 4294967296;
+  };
+};
+
+const randomInt = (random: () => number, min: number, max: number) =>
+  Math.floor(random() * (max - min + 1)) + min;
+
+const timetableTemplates: TimetableTemplate[] = [
   {
-    id: 'route-000',
     from: 'Кызыл',
     to: 'Туран',
     price: 520,
-    departure: '2026-02-27T17:20:00+07:00',
+    departureTime: '17:20',
     stops: ['Вавилинский Затон'],
     freeSeats: 18,
     driver: {
@@ -41,11 +87,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-001',
     from: 'Кызыл',
     to: 'Ак-Довурак',
     price: 950,
-    departure: '2026-02-28T08:30:00+07:00',
+    departureTime: '08:30',
     stops: ['Чадан', 'Эрзин'],
     freeSeats: 11,
     driver: {
@@ -61,11 +106,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-002',
     from: 'Кызыл',
     to: 'Чадан',
     price: 720,
-    departure: '2026-02-28T10:00:00+07:00',
+    departureTime: '10:00',
     stops: ['Шагонар'],
     freeSeats: 22,
     driver: {
@@ -81,11 +125,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-003',
     from: 'Кызыл',
     to: 'Туран',
     price: 520,
-    departure: '2026-02-28T12:45:00+07:00',
+    departureTime: '12:45',
     stops: ['Вавилинский Затон'],
     freeSeats: 27,
     driver: {
@@ -101,11 +144,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-004',
     from: 'Кызыл',
     to: 'Самагалтай',
     price: 1100,
-    departure: '2026-02-28T15:15:00+07:00',
+    departureTime: '15:15',
     stops: ['Кунгуртуг'],
     freeSeats: 14,
     driver: {
@@ -121,11 +163,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-005',
     from: 'Ак-Довурак',
     to: 'Кызыл',
     price: 950,
-    departure: '2026-03-01T07:40:00+07:00',
+    departureTime: '07:40',
     stops: ['Чадан'],
     freeSeats: 9,
     driver: {
@@ -141,11 +182,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-006',
     from: 'Чадан',
     to: 'Кызыл',
     price: 720,
-    departure: '2026-03-01T09:20:00+07:00',
+    departureTime: '09:20',
     stops: ['Шагонар'],
     freeSeats: 20,
     driver: {
@@ -161,11 +201,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-007',
     from: 'Кызыл',
     to: 'Шагонар',
     price: 640,
-    departure: '2026-03-01T11:10:00+07:00',
+    departureTime: '11:10',
     stops: [],
     freeSeats: 16,
     driver: {
@@ -181,11 +220,10 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
   {
-    id: 'route-008',
     from: 'Кызыл',
     to: 'Эрзин',
     price: 1350,
-    departure: '2026-03-01T13:30:00+07:00',
+    departureTime: '13:30',
     stops: ['Самагалтай'],
     freeSeats: 12,
     driver: {
@@ -201,3 +239,31 @@ export const mockTimetable: TimetableItem[] = [
     },
   },
 ];
+
+const baseDateUtc = getTuvaTodayUtc();
+
+export const mockTimetable: TimetableItem[] = Array.from(
+  { length: TOTAL_DAYS_AHEAD + 1 },
+  (_, dayOffset) => {
+    const dailyRoutes = timetableTemplates.map((template, templateIndex) => {
+      const { departureTime, ...routeData } = template;
+      return {
+        ...routeData,
+        id: `route-${dayOffset}-${templateIndex}`,
+        departure: buildDeparture(baseDateUtc, dayOffset, departureTime),
+      };
+    });
+    const dailySeed = hashString(dailyRoutes[0].departure.slice(0, 10));
+    const random = createRandom(dailySeed);
+    const removeCount = randomInt(random, 1, Math.min(5, dailyRoutes.length - 1));
+    const routeIndexes = dailyRoutes.map((_, index) => index);
+
+    for (let index = routeIndexes.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(random() * (index + 1));
+      [routeIndexes[index], routeIndexes[swapIndex]] = [routeIndexes[swapIndex], routeIndexes[index]];
+    }
+
+    const indexesToDelete = new Set(routeIndexes.slice(0, removeCount));
+    return dailyRoutes.filter((_, index) => !indexesToDelete.has(index));
+  }
+).flat();

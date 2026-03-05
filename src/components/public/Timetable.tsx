@@ -30,7 +30,11 @@ export const Timetable = () => {
     const [selectedDate, setSelectedDate] = useState(() => toDateInputValue(new Date()));
 
     const items = useMemo(() => {
-        return mockTimetable.filter((item) => item.departure.startsWith(selectedDate));
+        return mockTimetable
+            .filter((item) => item.departure.startsWith(selectedDate))
+            .sort((firstItem, secondItem) => {
+                return new Date(firstItem.departure).getTime() - new Date(secondItem.departure).getTime();
+            });
     }, [selectedDate]);
 
     return (

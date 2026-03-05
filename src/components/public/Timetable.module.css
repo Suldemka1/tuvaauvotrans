@@ -61,6 +61,10 @@
   color: #0f1d32;
 }
 
+.input :global(.ant-picker-input > input) {
+  color: #000000 !important;
+}
+
 .table {
   border-radius: 18px;
   overflow: hidden;
